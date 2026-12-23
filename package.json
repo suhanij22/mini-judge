@@ -4,8 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "api": "tsx src/server.ts",
+  "worker": "tsx src/queue/worker.ts",
+  "test": "vitest run --no-file-parallelism"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -13,8 +15,12 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/supertest": "^7.2.1",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "bullmq": "^6.9.0",

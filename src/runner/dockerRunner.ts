@@ -22,8 +22,8 @@ export async function runInDocker(opts:{
 
     const args=[
         "run","--rm","-i","--name",name,
-        "--network","none","--memory","128m","--memory-swap", "128m",
-    "--cpus", "0.5",
+        "--network","none","--memory", mem, "--memory-swap", mem,
+"--cpus", String(opts.cpus ?? 0.5),
     "--pids-limit", "64",
     "--read-only", "--tmpfs", "/tmp:size=16m",
     "--user", "65534:65534",
